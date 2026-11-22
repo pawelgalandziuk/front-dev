@@ -18,7 +18,9 @@ body {
 }
 
 header {
-    flex: 0 0 auto;
+    flex: 0 0 200px;
+    height: 200px;
+    overflow: hidden;
     position: relative;
     display: flex;
     align-items: center;
@@ -32,7 +34,8 @@ header {
 header h1 {
     margin: 0;
     text-align: left;
-    font-size: 5.625rem;
+    font-size: 90px;
+    white-space: nowrap;
 }
 
 .site-logo {
@@ -42,13 +45,43 @@ header h1 {
     right: 1.25rem;
 }
 
+.top-menu {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 15px;
+    background-color: #222;
+    border-bottom: 4px solid #000;
+    overflow-x: auto;
+    font-family: system-ui, sans-serif;
+}
+
+.top-menu a {
+    padding: 6px 16px;
+    border-radius: 4px;
+    border: 2px solid #fff;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.top-menu a:hover,
+.top-menu a:focus-visible {
+    background-color: #fff;
+    color: #000;
+}
+
 .page-layout {
     display: flex;
     flex: 1;
     min-height: 0;
 }
 
-nav {
+.page-layout nav {
     flex: 0 0 18.75rem;
     width: 18.75rem;
     background-color: #5d9ee9;
@@ -89,6 +122,26 @@ main {
 
 pre {
     overflow-x: auto;
+}
+
+.gallery {
+    display: grid;
+    --gap: 1rem;
+    --min-item-width: 15rem;
+    grid-template-columns: repeat(auto-fit, minmax(max(var(--min-item-width), (100% - 5 * var(--gap)) / 6), 1fr));
+    gap: var(--gap);
+
+    figure {
+        margin: 0;
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border: 2px solid #000;
+    }
 }
 
 img {
@@ -308,7 +361,7 @@ article {
         flex-direction: column;
     }
 
-    nav {
+    .page-layout nav {
         flex-basis: auto;
         width: 100%;
         border-right: 0;
