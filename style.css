@@ -364,7 +364,15 @@ article {
     .page-layout nav {
         flex-basis: auto;
         width: 100%;
-        border-right: 0;
         border-bottom: 4px solid #000;
+    }
+
+    header h1 {
+        font-size: 50px;
+        white-space: wrap;
+    }
+
+    .site-logo {
+        display: none;
     }
 }
