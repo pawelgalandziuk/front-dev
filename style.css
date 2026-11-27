@@ -126,10 +126,10 @@ pre {
 
 .gallery {
     display: grid;
-    --gap: 1rem;
-    --min-item-width: 15rem;
-    grid-template-columns: repeat(auto-fit, minmax(max(var(--min-item-width), (100% - 5 * var(--gap)) / 6), 1fr));
-    gap: var(--gap);
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    max-width: 100rem;
+    margin-inline: auto;
 
     figure {
         margin: 0;
