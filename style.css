@@ -185,7 +185,8 @@ article {
 }
 
 #third-week,
-#fifth-week {
+#fifth-week,
+#sixth-week {
     line-height: 1.6;
     overflow-wrap: anywhere;
 
@@ -228,6 +229,30 @@ article {
     padding: 1rem;
     border: 1px solid var(--gray-test-color);
     background-color: #fff;
+}
+
+.week-six-demo {
+    max-width: 32rem;
+    padding: 1rem;
+    border: 1px dashed var(--gray-test-color);
+    background-color: #dce6f2;
+}
+
+.week-six-demo__value {
+    margin-block-start: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.week-six-demo__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    button {
+        padding: 0.5rem 0.75rem;
+        cursor: pointer;
+    }
 }
 
 .week-five-flex-row {

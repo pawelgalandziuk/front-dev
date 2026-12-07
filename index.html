@@ -31,6 +31,7 @@
             <li><a href="#third-week">Week 3 - Layout and Responsiveness</a></li>
             <li><a href="#fourth-week">Week 4 - Colors, Fonts, and Units</a></li>
             <li><a href="#fifth-week">Week 5 - Flexbox and CSS Grid</a></li>
+            <li><a href="#sixth-week">Week 6 - Vanilla JavaScript</a></li>
         </ul>
     </nav>
 
@@ -1869,6 +1870,154 @@ grid-template: auto auto / repeat(3, minmax(0, 1fr));</code></pre>
             </article>
         </section>
 
+        <section id="sixth-week">
+            <h2>Week 6 - Vanilla JavaScript</h2>
+            <p><strong>Goal:</strong> use JavaScript to make a webpage respond to user actions, update its content, and work with data.</p>
+            <p><strong>Vanilla JavaScript</strong> means JavaScript without a framework or library. The browser already understands it, so you can start with a regular <code>.js</code> file and the DOM (the browser's object model of the page).</p>
+            <p><strong>How to use the examples:</strong> the snippets are independent. Try them in a separate HTML page and JavaScript file. The counter below is a working example on this page.</p>
+
+            <article>
+                <h3>1. Add JavaScript to a Page</h3>
+                <p>Put JavaScript in a separate file and load it with <code>defer</code>. The browser downloads the script while parsing HTML and runs it after the HTML has been parsed.</p>
+                <pre><code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code></pre>
+                <p>You can also put a short script just before <code>&lt;/body&gt;</code>, after the elements it uses. Avoid putting application code directly in HTML event attributes such as <code>onclick</code>; keeping behavior in JavaScript makes it easier to read and maintain.</p>
+            </article>
+
+            <article>
+                <h3>2. Values, Variables, and Operators</h3>
+                <p>Use <code>const</code> when you do not reassign a variable, and <code>let</code> when you do. Prefer these over the older <code>var</code>.</p>
+                <pre><code>const userName = "Sam";
+let score = 0;
+score = score + 1;
+
+const isPassing = score &gt;= 1;
+const message = `Hello, ${userName}!`;</code></pre>
+                <ul>
+                    <li>Common types include strings (<code>"hello"</code>), numbers (<code>42</code>), booleans (<code>true</code> or <code>false</code>), <code>null</code>, and <code>undefined</code>.</li>
+                    <li><code>+</code>, <code>-</code>, <code>*</code>, and <code>/</code> do arithmetic. If one side of <code>+</code> is a string, JavaScript may join values into text instead.</li>
+                    <li>Use <code>===</code> and <code>!==</code> for strict comparisons. They compare values without silently converting between types.</li>
+                    <li><code>const</code> prevents reassignment of the variable, but it does not make an object or array's contents immutable.</li>
+                </ul>
+            </article>
+
+            <article>
+                <h3>3. Conditions and Functions</h3>
+                <p>Use a condition to choose what happens, and a function to give a reusable task a name.</p>
+                <pre><code>function getStatus(points) {
+    if (points &gt;= 10) {
+        return "Level complete";
+    }
+
+    return "Keep going";
+}
+
+const status = getStatus(12);</code></pre>
+                <p>A function can accept inputs called <strong>parameters</strong> and send a result back with <code>return</code>. Use <code>else</code> when an alternative branch is useful; avoid nesting many conditions when a simple early <code>return</code> is clearer.</p>
+            </article>
+
+            <article>
+                <h3>4. Arrays and Repeating Work</h3>
+                <p>An array stores an ordered list. Use a loop when you need to repeat an action for each item.</p>
+                <pre><code>const tasks = ["Read", "Practice", "Review"];
+
+tasks.forEach(function (task) {
+    console.log(task);
+});
+
+const longTasks = tasks.filter(function (task) {
+    return task.length &gt; 5;
+});</code></pre>
+                <p><code>forEach</code> performs an action for each item, <code>map</code> creates a new array by transforming each item, and <code>filter</code> creates a new array containing items that pass a test. Use <code>for...of</code> when you want a straightforward loop that can use <code>break</code>.</p>
+            </article>
+
+            <article>
+                <h3>5. Find Elements and Update the Page</h3>
+                <p>Use <code>querySelector</code> to find the first element matching a CSS selector. Then update its text with <code>textContent</code>.</p>
+                <pre><code>const heading = document.querySelector("#welcome");
+
+if (heading) {
+    heading.textContent = "Welcome back!";
+}</code></pre>
+                <p><code>querySelector</code> returns <code>null</code> if there is no match, so check that an element exists before using it. For plain text, prefer <code>textContent</code> over <code>innerHTML</code>; it does not interpret the value as HTML.</p>
+            </article>
+
+            <article>
+                <h3>6. Respond to Events</h3>
+                <p>Listen for an event such as a button click with <code>addEventListener</code>. Keep HTML for structure and JavaScript for behavior.</p>
+                <pre><code>const button = document.querySelector("#greet-button");
+const output = document.querySelector("#greeting");
+
+button.addEventListener("click", function () {
+    output.textContent = "Hello!";
+});</code></pre>
+                <p>In a real page, also check that the elements exist before attaching the listener. If a click listener is not running, check the browser console for errors and confirm that the script loaded.</p>
+            </article>
+
+            <article>
+                <h3>7. Live Example: A Counter</h3>
+                <p>Click the buttons to change the number. This small example combines a variable, a function, DOM selection, and click events.</p>
+                <div class="week-six-demo" aria-label="Interactive counter">
+                    <p class="week-six-demo__value">Count: <output id="counter-value" aria-live="polite">0</output></p>
+                    <div class="week-six-demo__controls">
+                        <button id="counter-decrease" type="button">Decrease</button>
+                        <button id="counter-reset" type="button">Reset</button>
+                        <button id="counter-increase" type="button">Increase</button>
+                    </div>
+                </div>
+                <pre><code>let count = 0;
+const output = document.querySelector("#counter-value");
+
+function updateCount(change) {
+    count += change;
+    output.textContent = count;
+}
+
+document.querySelector("#counter-decrease")
+    .addEventListener("click", function () {
+        updateCount(-1);
+    });
+
+document.querySelector("#counter-reset")
+    .addEventListener("click", function () {
+        count = 0;
+        output.textContent = count;
+    });
+
+document.querySelector("#counter-increase")
+    .addEventListener("click", function () {
+        updateCount(1);
+    });</code></pre>
+            </article>
+
+            <article>
+                <h3>8. Forms, Input, and Debugging</h3>
+                <p>Form controls provide their values as strings. Convert a value when you need to do number arithmetic, and listen for the form's <code>submit</code> event.</p>
+                <pre><code>const form = document.querySelector("#name-form");
+const nameInput = document.querySelector("#name");
+const message = document.querySelector("#message");
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const name = nameInput.value.trim();
+
+    message.textContent = name
+        ? `Hello, ${name}!`
+        : "Please enter your name.";
+});</code></pre>
+                <ul>
+                    <li><code>event.preventDefault()</code> stops the browser's default form submission when you are handling the form on the page.</li>
+                    <li>Use <code>Number(input.value)</code> to convert numeric input, and check that the result is valid before using it.</li>
+                    <li>Use <code>console.log()</code> to inspect values. The browser's developer tools also show errors, breakpoints, and the HTML elements your code changes.</li>
+                </ul>
+                <p><strong>Practice:</strong> add a button that changes a paragraph, then make a small form that greets the visitor by name.</p>
+            </article>
+
+            <article>
+                <h3>Summary</h3>
+                <p>Use variables to keep track of data, functions to organize reusable work, and conditions and loops to control it. Select elements from the DOM, listen for user events, and update plain text with <code>textContent</code>. Test one small change at a time and use the browser console to find mistakes.</p>
+            </article>
+        </section>
+
         <section id="gallery">
             <div class="gallery">
                 <figure>
@@ -1926,6 +2075,27 @@ grid-template: auto auto / repeat(3, minmax(0, 1fr));</code></pre>
       const target = document.querySelector(this.getAttribute('href'));
       target.hidden = false;
     });
+  });
+
+  let count = 0;
+  const counterOutput = document.querySelector('#counter-value');
+
+  function updateCount(change) {
+    count += change;
+    counterOutput.textContent = count;
+  }
+
+  document.querySelector('#counter-decrease').addEventListener('click', function() {
+    updateCount(-1);
+  });
+
+  document.querySelector('#counter-reset').addEventListener('click', function() {
+    count = 0;
+    counterOutput.textContent = count;
+  });
+
+  document.querySelector('#counter-increase').addEventListener('click', function() {
+    updateCount(1);
   });
 </script>
 
