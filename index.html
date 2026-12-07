@@ -8,6 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="fdg-logo.svg">
     <title>Frontend Developer Guide</title>
     <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
 
 <body>
@@ -1962,8 +1963,12 @@ button.addEventListener("click", function () {
                         <button id="counter-decrease" type="button">Decrease</button>
                         <button id="counter-reset" type="button">Reset</button>
                         <button id="counter-increase" type="button">Increase</button>
+                        <button id="counter-increase" type="button">Increase</button>
                     </div>
                 </div>
+                <p>Show/Hide Demo</p>
+                <button id="counter-hide" type="button">Hide</button>
+                <button id="counter-show" type="button">Show</button>
                 <pre><code>let count = 0;
 const output = document.querySelector("#counter-value");
 
@@ -2061,43 +2066,7 @@ form.addEventListener("submit", function (event) {
     </main>
 </div>
 
-<script>
-  const sections = document.querySelectorAll('main section');
-  const links = document.querySelectorAll('nav a');
 
-  sections.forEach(section => section.hidden = true);
-  sections[0].hidden = false;
-
-  links.forEach(link => {
-    link.addEventListener('click', function(e) {
-      e.preventDefault();
-      sections.forEach(section => section.hidden = true);
-      const target = document.querySelector(this.getAttribute('href'));
-      target.hidden = false;
-    });
-  });
-
-  let count = 0;
-  const counterOutput = document.querySelector('#counter-value');
-
-  function updateCount(change) {
-    count += change;
-    counterOutput.textContent = count;
-  }
-
-  document.querySelector('#counter-decrease').addEventListener('click', function() {
-    updateCount(-1);
-  });
-
-  document.querySelector('#counter-reset').addEventListener('click', function() {
-    count = 0;
-    counterOutput.textContent = count;
-  });
-
-  document.querySelector('#counter-increase').addEventListener('click', function() {
-    updateCount(1);
-  });
-</script>
 
 <footer>
     <p>&copy; 2026 Frontend Developer Guide. All rights reserved.</p>
